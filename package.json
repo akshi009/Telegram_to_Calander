@@ -1,0 +1,23 @@
+{
+  "name": "calendar-telegram-bot",
+  "version": "1.0.0",
+  "description": "Telegram bot that turns natural-language messages into Google Calendar events via Claude + the Google Calendar MCP server",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "authorize": "tsx scripts/authorize.ts",
+    "start": "node build/src/bot.js",
+    "dev": "tsx src/bot.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.111.0",
+    "dotenv": "^16.4.5",
+    "google-auth-library": "^9.14.1",
+    "telegraf": "^4.16.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "tsx": "^4.16.2",
+    "typescript": "^5.5.4"
+  }
+}
