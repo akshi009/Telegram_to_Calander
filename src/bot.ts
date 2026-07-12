@@ -1,4 +1,5 @@
 import "dotenv/config";
+import http from "node:http";
 import { Telegraf } from "telegraf";
 import Anthropic from "@anthropic-ai/sdk";
 import { getFreshAccessToken } from "./googleAuth.js";
@@ -95,6 +96,13 @@ bot.on("text", async (ctx) => {
     console.error("Failed to handle message:", err);
     await ctx.reply("Something went wrong talking to Claude or Google Calendar. Check the logs.");
   }
+});
+
+// Render (and similar PaaS free tiers) require a bound port to health-check,
+// even though this bot only makes outbound long-polling requests to Telegram.
+const port = process.env.PORT ?? 3000;
+http.createServer((_req, res) => res.writeHead(200).end("ok")).listen(port, () => {
+  console.log(`Health-check server listening on port ${port}`);
 });
 
 bot.launch();
