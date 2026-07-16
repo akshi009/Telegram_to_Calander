@@ -25,12 +25,18 @@ export function saveToken(tokens: unknown): void {
 }
 
 function loadClient(): OAuth2Client {
+  const client = getOAuthClient();
+
+  if (process.env.GOOGLE_REFRESH_TOKEN) {
+    client.setCredentials({ refresh_token: process.env.GOOGLE_REFRESH_TOKEN });
+    return client;
+  }
+
   if (!fs.existsSync(TOKEN_PATH)) {
     throw new Error(
       `No token.json found at ${TOKEN_PATH}. Run "npm run authorize" once first to grant access.`
     );
   }
-  const client = getOAuthClient();
   const tokens = JSON.parse(fs.readFileSync(TOKEN_PATH, "utf-8"));
   client.setCredentials(tokens);
   client.on("tokens", (newTokens) => saveToken({ ...tokens, ...newTokens }));
